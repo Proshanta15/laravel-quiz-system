@@ -17,7 +17,7 @@
                  Categories
              </a>
 
-             <a href="" class="transition-colors hover:text-blue-600">
+             <a href="/add-quiz" class="transition-colors hover:text-blue-600">
                  Quiz
              </a>
 
