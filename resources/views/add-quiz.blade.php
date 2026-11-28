@@ -31,7 +31,7 @@
                             Quiz name
                         </label>
 
-                        <input type="text" name="quiz" id="quiz" placeholder="Enter quiz name"
+                        <input type="text" name="quiz" id="quiz" required placeholder="Enter quiz name"
                             class="h-[55px] w-full rounded-[16px] border border-[#d6d6d6] bg-white px-5 text-[15px] text-[#333] outline-none transition placeholder:text-[#858585] focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
 
                         {{-- @error('category')
@@ -67,65 +67,81 @@
                     Add MCQs
                 </h1>
 
-                <form action="/add-quiz" method="GET">
-
+                <form action="/add-mcq" method="POST">
+                    @csrf
                     {{-- Question Name --}}
                     <div class="mb-6">
                         <label for="quiz" class="mb-1 block text-[16px] text-[#3f4650]">
                             Question name
                         </label>
 
-                        <textarea type="text" name="quiz" id="quiz" placeholder="Enter your question"
+                        <textarea type="text" name="question" id="quiz" placeholder="Enter your question"
                             class=" w-full rounded-[16px] border border-[#d6d6d6] bg-white px-5 text-[15px] text-[#333] outline-none transition placeholder:text-[#858585] focus:border-blue-500 focus:ring-2 focus:ring-blue-100"></textarea>
 
-                        {{-- @error('category')
-                        <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-                    @enderror --}}
+                        @error('question')
+                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
                     <div class="mb-6">
-                        <input type="text" name="quiz" id="quiz" placeholder="Enter first option"
+                        <input type="text" name="a" placeholder="Enter first option"
                             class="h-[55px] w-full rounded-[16px] border border-[#d6d6d6] bg-white px-5 text-[15px] text-[#333] outline-none transition placeholder:text-[#858585] focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+                        @error('a')
+                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
                     <div class="mb-6">
-                        <input type="text" name="quiz" id="quiz" placeholder="Enter second option"
+                        <input type="text" name="b" placeholder="Enter second option"
                             class="h-[55px] w-full rounded-[16px] border border-[#d6d6d6] bg-white px-5 text-[15px] text-[#333] outline-none transition placeholder:text-[#858585] focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+                        @error('b')
+                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
                     <div class="mb-6">
-                        <input type="text" name="quiz" id="quiz" placeholder="Enter third option"
+                        <input type="text" name="c" placeholder="Enter third option"
                             class="h-[55px] w-full rounded-[16px] border border-[#d6d6d6] bg-white px-5 text-[15px] text-[#333] outline-none transition placeholder:text-[#858585] focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+                        @error('c')
+                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
                     <div class="mb-6">
-                        <input type="text" name="quiz" id="quiz" placeholder="Enter fourth option"
+                        <input type="text" name="d" placeholder="Enter fourth option"
                             class="h-[55px] w-full rounded-[16px] border border-[#d6d6d6] bg-white px-5 text-[15px] text-[#333] outline-none transition placeholder:text-[#858585] focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
+                        @error('d')
+                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <div class="mb-6">
-                        <select name="right answer"
+                        <select name="correct_ans"
                             class="h-[55px] w-full rounded-[16px] border border-[#d6d6d6] bg-white px-5 text-[15px] text-[#333] outline-none transition placeholder:text-[#858585] focus:border-blue-500 focus:ring-2 focus:ring-blue-100">
-                           
-                                <option value="">Select right answer</option>
-                                <option value="">A</option>
-                                <option value="">B</option>
-                                <option value="">C</option>
-                                <option value="">D</option>
-                           
+
+                            <option value="">Select right answer</option>
+                            <option value="a">A</option>
+                            <option value="b">B</option>
+                            <option value="c">C</option>
+                            <option value="d">D</option>
+
 
                         </select>
+                        @error('correct_ans')
+                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
                     </div>
                     <div class="flex flex-row gap-4">
                         {{-- Add more Button --}}
-                    <button type="submit"
-                        class="h-[45px] w-full rounded-[16px] border border-blue-500 bg-[#3b7cf6] text-[15px] font-medium text-white transition hover:bg-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-200 active:scale-[0.99]">
-                        Add More
-                    </button>
+                        <button type="submit" name="submit" value="add-more"
+                            class="h-[45px] w-full rounded-[16px] border border-blue-500 bg-[#3b7cf6] text-[15px] font-medium text-white transition hover:bg-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-200 active:scale-[0.99]">
+                            Add More
+                        </button>
 
-                      {{-- Add and Submit --}}
-                    <button type="submit"
-                        class="h-[45px] w-full rounded-[16px] border border-green-500 bg-green-500 text-[15px] font-medium text-white transition hover:bg-green-600 focus:outline-none focus:ring-4 focus:ring-blue-200 active:scale-[0.99]">
-                        Add and Submit
-                    </button>
+                        {{-- Add and Submit --}}
+                        <button type="submit" name="submit" value="done"
+                            class="h-[45px] w-full rounded-[16px] border border-green-500 bg-green-500 text-[15px] font-medium text-white transition hover:bg-green-600 focus:outline-none focus:ring-4 focus:ring-blue-200 active:scale-[0.99]">
+                            Add and Submit
+                        </button>
+                        <a href="/end-quiz" class="h-[45px] flex justify-center items-center text-center w-full rounded-[16px] border border-red-500 bg-red-500 text-[15px] font-medium text-white transition hover:bg-red-600 focus:outline-none focus:ring-4 focus:ring-blue-200 active:scale-[0.99]">Exit Quiz</a>
                     </div>
-                    
+
 
                 </form>
             </div>
