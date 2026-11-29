@@ -63,6 +63,13 @@
 
 
                 <span class="font-bold text-green-500 mb-2.5">Topic: {{ Session('quizDetails')->name }}</span>
+                <p class="flex flex-row items-center gap-2.5 font-[500] text-gray-80000">Total MCQs : <span
+                        class="w-[20px] h-[20px] rounded-full bg-amber-700 text-white flex justify-center items-center text-[12px]">{{ $totalMCQs }}</span>
+                    @if ($totalMCQs > 0)
+                        <a class="text-blue-500 underline text-[15px]"
+                            href="show-quiz/{{ Session('quizDetails')->id }}">Show Mcq</a>
+                    @endif
+                </p>
                 <h1 class="mb-8 text-center text-[30px] font-normal leading-tight text-[#171e29]">
                     Add MCQs
                 </h1>
@@ -139,7 +146,9 @@
                             class="h-[45px] w-full rounded-[16px] border border-green-500 bg-green-500 text-[15px] font-medium text-white transition hover:bg-green-600 focus:outline-none focus:ring-4 focus:ring-blue-200 active:scale-[0.99]">
                             Add and Submit
                         </button>
-                        <a href="/end-quiz" class="h-[45px] flex justify-center items-center text-center w-full rounded-[16px] border border-red-500 bg-red-500 text-[15px] font-medium text-white transition hover:bg-red-600 focus:outline-none focus:ring-4 focus:ring-blue-200 active:scale-[0.99]">Exit Quiz</a>
+                        <a href="/end-quiz"
+                            class="h-[45px] flex justify-center items-center text-center w-full rounded-[16px] border border-red-500 bg-red-500 text-[15px] font-medium text-white transition hover:bg-red-600 focus:outline-none focus:ring-4 focus:ring-blue-200 active:scale-[0.99]">Exit
+                            Quiz</a>
                     </div>
 
 

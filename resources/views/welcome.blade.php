@@ -5,11 +5,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>{{ config('app.name', 'Laravel') }}</title>
+    <title>{{ config('app.name', 'User Dashboard') }}</title>
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
+
 
     <!-- Styles / Scripts -->
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
@@ -1519,9 +1517,75 @@
     @endif
 </head>
 
-<body class="flex p-6 lg:p-8 items-center lg:justify-center min-h-screen flex-col">
+<body>
+    <x-user-navbar></x-user-navbar>
+    <div class="flex flex-col items-center bg-gray-100 min-h-screen">
+        <h1 class="text-[30px] font-semibold text-green-800 my-5">Check Your Skills</h1>
 
-    <h1>Quiz System</h1>
+        <div class="w-full max-w-md">
+            <div
+                class="flex items-center border border-gray-300 rounded-2xl px-4 py-3 shadow-sm bg-white focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100">
+
+                <input type="text" placeholder="Search quiz..."
+                    class="w-full outline-none border-none bg-transparent text-sm text-gray-700 placeholder-gray-400" />
+
+                <button type="button" class="text-gray-900 hover:text-blue-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="2.5">
+                        <circle cx="11" cy="11" r="7" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m20 20-4-4" />
+                    </svg>
+                </button>
+
+            </div>
+        </div>
+
+        <section class="mx-auto max-w-4xl px-4 py-8">
+            <h1 class="mb-6 text-2xl font-semibold text-slate-900">Categories List</h1>
+
+            <!-- List wrapper (replaces <table>) -->
+            <div role="table" aria-label="Categories"
+                class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+
+                <!-- Header row (replaces <thead>) -->
+                <div role="row"
+                    class="grid grid-cols-[60px_1fr_1fr_80px] items-center gap-4 border-b border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-600 sm:grid-cols-[80px_2fr_1.5fr_100px]">
+                    <div role="columnheader">S.No</div>
+                    <div role="columnheader">Name</div>
+                    <div role="columnheader">Total Quiz</div>
+                    <div role="columnheader" class="text-center">Action</div>
+                </div>
+
+                <!-- Body rows (replaces <tbody>) -->
+                <div role="rowgroup">
+                    @foreach ($categories as $key => $category)
+                        <div role="row"
+                            class="grid grid-cols-[60px_1fr_1fr_80px] items-center gap-4 bg-slate-100 px-4 py-2 text-sm transition hover:bg-slate-200 sm:grid-cols-[80px_2fr_1.5fr_100px]">
+                            <div role="cell">{{ $key + 1 }}</div>
+                            <div role="cell" class="font-medium">{{ $category->name }}</div>
+                            <div role="cell" class="font-medium">{{ $category->quizzes_count }}</div>
+                            <div role="cell" class="flex justify-center">
+                                <a href="/user-quiz-list/{{ $category->id }}/{{ $category->name }}"
+                                    class="rounded-md p-1.5 text-slate-700 transition hover:bg-green-100 hover:text-green-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                                        viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M2.458 12C3.732 7.943 7.523 5 12 5s8.268 2.943 9.542 7c-1.274 4.057-5.065 7-9.542 7s-8.268-2.943-9.542-7z" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    @endforeach
+
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <x-footer-user></x-footer-user>
 </body>
 
 </html>

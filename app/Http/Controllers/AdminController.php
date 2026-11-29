@@ -97,6 +97,7 @@ class AdminController extends Controller
     {
         $admin = Session::get('admin');
         $categories = Category::get();
+        $totalMCQs = 0;
         if ($admin) {
             $quizName = request('quiz');
             $category_id = request('category_id');
@@ -108,8 +109,11 @@ class AdminController extends Controller
                 if ($quiz->save()) {
                     Session::put('quizDetails', $quiz);
                 }
+            }else{
+                $quiz = Session::get('quizDetails');
+                $totalMCQs = $quiz && Mcq::where('quiz_id',$quiz->id)->count();
             }
-            return view('add-quiz', ["name" => $admin->name, "categories" => $categories]);
+            return view('add-quiz', ["name" => $admin->name, "categories" => $categories, "totalMCQs"=>$totalMCQs]);
         } else {
             return redirect('admin-login');
         }
@@ -153,5 +157,25 @@ class AdminController extends Controller
     {
         Session::forget('quizDetails');
         return redirect('admin-categories');
+    }
+
+    function showQuiz($id, $quizName){
+        $admin = Session::get('admin');
+        $mcqs= Mcq::where('quiz_id', $id)->get();
+        if ($admin) {
+            return view('show-quiz', ["name" => $admin->name, "mcqs" => $mcqs, "quizName"=>$quizName]);
+        } else {
+            return redirect('admin-login');
+        }
+    }
+
+    function quizList($id, $category){
+        $admin = Session::get('admin');
+        if ($admin) {
+            $quizData= Quiz::where('category_id', $id)->get();
+            return view('quiz-list', ["name" => $admin->name, "quizData" => $quizData, "category"=>$category]);
+        } else {
+            return redirect('admin-login');
+        }
     }
 }
