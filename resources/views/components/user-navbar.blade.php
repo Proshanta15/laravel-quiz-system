@@ -13,17 +13,27 @@
                  Home
              </a>
 
-             <a href="" class="transition-colors hover:text-green-600">
+             <a href="/" class="transition-colors hover:text-green-600">
                  Categories
              </a>
+             @if (session('user'))
+                 <p class="">
+                     Welcome, {{ session('user')->name }}
+                 </p>
 
-             <a href="/user-signup" class="transition-colors hover:text-green-600">
-                 Signup
-             </a>
+                 <a href="/user-logout" class="transition-colors hover:text-green-600">
+                     Logout
+                 </a>
+             @else
+                 <a href="/user-signup" class="transition-colors hover:text-green-600">
+                     Signup
+                 </a>
 
-             <a href="" class="transition-colors hover:text-green-600">
-                 Login
-             </a>
+                 <a href="/user-login" class="transition-colors hover:text-green-600">
+                     Login
+                 </a>
+             @endif
+
              <a href="" class="transition-colors hover:text-green-600">
                  Blog
              </a>

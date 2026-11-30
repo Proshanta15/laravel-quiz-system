@@ -11,6 +11,16 @@ Route::get('/user-signup',function(){
     return view('user-signup');
 });
 Route::post('/user-signup',[UserController::class,'userSignup']);
+Route::get('/user-signup-quiz',[UserController::class,'userSignupQuiz']);
+Route::get('/user-login',function(){
+    return view('user-login');
+});
+Route::post('/user-login',[UserController::class,'userLogin']);
+Route::get('/user-login-quiz',[UserController::class,'userLoginQuiz']);
+Route::get('/user-logout',[UserController::class,'userLogout']);
+Route::get('mcq/{id}/{name}',[UserController::class,'mcq']);
+Route::post('submit-next/{id}',[UserController::class,'submitAndNext']);
+
 
 
 Route::get('admin-login', function () {

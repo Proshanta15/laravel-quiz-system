@@ -29,11 +29,24 @@
             <h2 class="mt-8 text-[27px] font-bold text-[#2f6844]">
                 Good Luck
             </h2>
+            @if (session('user'))
+                <a href="/mcq/{{ session('firstMCQ')->id . '/' . $quizName }}"
+                    class="mt-12 inline-block rounded-md bg-[#3f7ffb] px-5 py-2.5 text-lg text-white transition hover:bg-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-300">
+                    Start Quiz
+                </a>
+            @else
+                <div class="flex flex-row gap-2.5">
+                    <a href="/user-signup-quiz"
+                        class="mt-12 inline-block rounded-md bg-[#3f7ffb] px-5 py-2.5 text-md text-white transition hover:bg-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-300">
+                        SignUp for Start Quiz
+                    </a>
+                    <a href="/user-login-quiz"
+                        class="mt-12 inline-block rounded-md bg-[#3f7ffb] px-5 py-2.5 text-md text-white transition hover:bg-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-300">
+                        Login for Start Quiz
+                    </a>
+                </div>
+            @endif
 
-            <a href="/user-signup"
-                class="mt-12 inline-block rounded-md bg-[#3f7ffb] px-5 py-2.5 text-lg text-white transition hover:bg-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-300">
-                Login/SignUp for Start Quiz
-            </a>
         </section>
 
     </div>
